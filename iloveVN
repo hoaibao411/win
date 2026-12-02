@@ -157,7 +157,7 @@ local function scanQuestTitle()
 	end
 	if candidate and not _scanWarned then
 		_scanWarned = true
-		warn("[W] quest counter label found outside a 'quest' path, not used: " .. candidate:GetFullName())
+		warn("[win] quest counter label found outside a 'quest' path, not used: " .. candidate:GetFullName())
 	end
 	return nil
 end
@@ -491,6 +491,512 @@ local Theme = {
 }
 
 local Lib = { Options = {} }
+local VI = {
+-- pages
+["ESP"]="ESP",
+["Farming Other"]="Farm Khác",
+["Farming"]="Farm",
+["Fruit and Raid, Dungeon"]="Trái, Raid, Dungeon",
+["Get and Upgrade Items"]="Lấy & Nâng Cấp Đồ",
+["Hold and Select Skill"]="Giữ & Chọn Skill",
+["LocalPlayer"]="Người Chơi",
+["PVP"]="PVP",
+["Sea Event"]="Sự Kiện Biển",
+["Setting Farm"]="Cài Đặt Farm",
+["Setting"]="Cài Đặt",
+["Shop"]="Cửa Hàng",
+["Stack Farming"]="Farm Chồng",
+["Status And Server"]="Trạng Thái & Server",
+["Tab Webhook"]="Webhook",
+["Upgrade Race"]="Nâng Cấp Tộc",
+["Volcano Event"]="Sự Kiện Núi Lửa",
+-- sections
+["Abilities Shop"]="Cửa Hàng Kỹ Năng",
+["Attack All Mobs"]="Đánh Mọi Quái",
+["Auto Boss"]="Tự Đánh Boss",
+["Auto Kill Mob"]="Tự Giết Quái",
+["Auto World"]="Tự Chuyển Thế Giới",
+["Berry"]="Berry",
+["Boat Setting"]="Cài Đặt Thuyền",
+["Boss Darkbeard"]="Boss Darkbeard",
+["Boss Dough King"]="Boss Dough King",
+["Boss Rip Indra"]="Boss Rip Indra",
+["Boss Soul Reaper"]="Boss Soul Reaper",
+["Devil Fruit"]="Trái Ác Quỷ",
+["Dungeon"]="Dungeon",
+["Event Easter"]="Sự Kiện Phục Sinh",
+["Event Game"]="Sự Kiện Game",
+["Farm Chest"]="Farm Rương",
+["Farm Observation"]="Farm Ken",
+["Farming Material"]="Farm Nguyên Liệu",
+["Farming Volcano"]="Farm Núi Lửa",
+["Fighting Shop"]="Cửa Hàng Võ",
+["Fishing"]="Câu Cá",
+["Fully Volcano"]="Núi Lửa Trọn Gói",
+["Get Items"]="Lấy Vật Phẩm",
+["Hold Skills"]="Giữ Skill",
+["Join Dungeon"]="Vào Dungeon",
+["Kill Trial"]="Giết Trial",
+["Kitsune Event"]="Sự Kiện Kitsune",
+["Leviathan Event"]="Sự Kiện Leviathan",
+["Local Player"]="Người Chơi",
+["MISC PVP"]="PVP Khác",
+["Mastery Farm"]="Farm Mastery",
+["Mastery Weapon"]="Mastery Vũ Khí",
+["Misc Shop"]="Cửa Hàng Khác",
+["Multi Raid"]="Raid Nhiều Người",
+["Quest Dragon"]="Nhiệm Vụ Dragon",
+["Race Draco"]="Tộc Draco",
+["Race Normal"]="Tộc Thường",
+["Race V4"]="Tộc V4",
+["Raid Law"]="Raid Law",
+["Raids"]="Raid",
+["Select Skills"]="Chọn Skill",
+["Server"]="Server",
+["Settings"]="Cài Đặt",
+["Settings Volcano"]="Cài Đặt Núi Lửa",
+["Status"]="Trạng Thái",
+["Upgrade Weapon"]="Nâng Cấp Vũ Khí",
+["win Status UI"]="Thanh Trạng Thái win",
+["Webhook"]="Webhook",
+-- titles
+["% Health Player"]="% Máu Người Chơi",
+["Account Buy Chip"]="Tài Khoản Mua Chip",
+["Account Pick Slot Raid"]="Tài Khoản Chọn Slot Raid",
+["Account Start Dungeon"]="Tài Khoản Bắt Đầu Dungeon",
+["Acient One Draco Status"]="Trạng Thái Acient One Draco",
+["Acient One Status"]="Trạng Thái Acient One",
+["Attack Burst"]="Số Đòn Mỗi Nhịp",
+["Attack Darkbeard"]="Đánh Darkbeard",
+["Attack Dough King"]="Đánh Dough King",
+["Attack Multi Segments Leviathan"]="Đánh Nhiều Đoạn Leviathan",
+["Attack No Animation "]="Đánh Không Hoạt Ảnh ",
+["Attack Rip Indra"]="Đánh Rip Indra",
+["Attack Soul Reaper"]="Đánh Soul Reaper",
+["Auto Accept Quest Fishing"]="Tự Nhận Nhiệm Vụ Câu Cá",
+["Auto Aimbot"]="Tự Ngắm",
+["Auto Aimbot Gun"]="Tự Ngắm Súng",
+["Auto Attack All Mob and Boss"]="Tự Đánh Mọi Quái và Boss",
+["Auto Attack Dungeon"]="Tự Đánh Dungeon",
+["Auto Attack Leviathan"]="Tự Đánh Leviathan",
+["Auto Awake Fruit"]="Tự Thức Tỉnh Trái",
+["Auto Buy Boat Beast Hunter"]="Tự Mua Thuyền Beast Hunter",
+["Auto Buy Chip and Attack Law"]="Tự Mua Chip và Đánh Law",
+["Auto Buy Gear"]="Tự Mua Gear",
+["Auto Buy Gear Draco"]="Tự Mua Gear Draco",
+["Auto Buy Haki Color"]="Tự Mua Màu Haki",
+["Auto Buy Legendary Sword"]="Tự Mua Kiếm Huyền Thoại",
+["Auto Buy Spy"]="Tự Mua Spy",
+["Auto CDK"]="Tự Làm CDK",
+["Auto Change Dragonstorm When Kill Boat"]="Tự Đổi Dragonstorm Khi Giết Thuyền",
+["Auto Change Dragonstorm With Skull Guitar"]="Tự Đổi Dragonstorm Với Skull Guitar",
+["Auto Chest"]="Tự Nhặt Rương",
+["Auto Chest Hop"]="Tự Nhặt Rương Và Đổi Server",
+["Auto Choose Gears"]="Tự Chọn Gear",
+["Auto Click"]="Tự Click",
+["Auto Collect Berry"]="Tự Nhặt Berry",
+["Auto Collect Bone"]="Tự Nhặt Xương",
+["Auto Collect Egg"]="Tự Nhặt Trứng",
+["Auto Collect Egg Easter"]="Tự Nhặt Trứng Phục Sinh",
+["Auto Collect Soul Ember"]="Tự Nhặt Soul Ember",
+["Auto Craft Item Shark Anchor"]="Tự Chế Shark Anchor",
+["Auto Crafting Volcanic Magnet"]="Tự Chế Volcanic Magnet",
+["Auto Destroy IDK"]="Tự Phá IDK",
+["Auto Dodge Skill Mobs"]="Tự Né Skill Quái",
+["Auto Dodge Skill Seabeast"]="Tự Né Skill Seabeast",
+["Auto Dodge Skill Terrorshark"]="Tự Né Skill Terrorshark",
+["Auto Elite Hunter"]="Tự Săn Elite",
+["Auto Event Prehistoric Island"]="Tự Làm Sự Kiện Đảo Tiền Sử",
+["Auto Factory"]="Tự Đánh Nhà Máy",
+["Auto Farm Mastery 600 Melees"]="Tự Farm Mastery 600 Võ",
+["Auto Farm Mastery 600 Sword In Inventory"]="Tự Farm Mastery 600 Kiếm Trong Kho",
+["Auto Find Leviathan"]="Tự Tìm Leviathan",
+["Auto Find Mirage"]="Tự Tìm Mirage",
+["Auto Find Prehistoric Island"]="Tự Tìm Đảo Tiền Sử",
+["Auto Finish Train Draco Quest"]="Tự Hoàn Thành Nhiệm Vụ Luyện Draco",
+["Auto Finish Train Quest"]="Tự Hoàn Thành Nhiệm Vụ Luyện",
+["Auto Fire Shoot Heart Leviathan"]="Tự Bắn Tim Leviathan",
+["Auto Fishing"]="Tự Câu Cá",
+["Auto Get Cyborg"]="Tự Lấy Cyborg",
+["Auto Get Cyborg Hop Collect Chest"]="Tự Lấy Cyborg, Đổi Server Nhặt Rương",
+["Auto Get Fully Cyborg"]="Tự Lấy Cyborg Trọn Gói",
+["Auto Get Ghoul"]="Tự Lấy Ghoul",
+["Auto Get Rainbow Haki"]="Tự Lấy Haki Cầu Vồng",
+["Auto Join Dungeon"]="Tự Vào Dungeon",
+["Auto Load Script"]="Tự Tải Lại Script",
+["Auto Multi Raid"]="Tự Raid Nhiều Người",
+["Auto New World"]="Tự Qua Thế Giới 2",
+["Auto Open Chest"]="Tự Mở Rương",
+["Auto Pick Card Dungeon"]="Tự Chọn Thẻ Dungeon",
+["Auto Pirate Raid"]="Tự Đánh Raid Hải Tặc",
+["Auto Pull Lever"]="Tự Kéo Cần Gạt",
+["Auto Quest Dojo Trainer"]="Tự Nhận Nhiệm Vụ Dojo",
+["Auto Quest Dragon Hunter"]="Tự Nhận Nhiệm Vụ Dragon Hunter",
+["Auto Quest [Katakuri/Bone/Tyrant]"]="Tự Nhận Nhiệm Vụ [Katakuri/Xương/Tyrant]",
+["Auto Raid"]="Tự Raid",
+["Auto Repair Ur Ship"]="Tự Sửa Thuyền",
+["Auto Reset Character"]="Tự Reset Nhân Vật",
+["Auto Saber"]="Tự Lấy Saber",
+["Auto Sea Event"]="Tự Làm Sự Kiện Biển",
+["Auto Sea Event With Friend"]="Tự Làm Sự Kiện Biển Cùng Bạn",
+["Auto Sell Fishing"]="Tự Bán Đồ Câu Cá",
+["Auto Slap Battle"]="Tự Slap Battle",
+["Auto Soul Guitar"]="Tự Lấy Soul Guitar",
+["Auto Spawn Kitsune Island"]="Tự Gọi Đảo Kitsune",
+["Auto Start Leviathan"]="Tự Bắt Đầu Leviathan",
+["Auto Stats"]="Tự Cộng Điểm",
+["Auto Store Fruit"]="Tự Cất Trái",
+["Auto Summon Rip Indra"]="Tự Triệu Hồi Rip Indra",
+["Auto Summon Soul Ember"]="Tự Triệu Hồi Soul Ember",
+["Auto TTK"]="Tự Lấy TTK",
+["Auto Third World"]="Tự Qua Thế Giới 3",
+["Auto Touch Pad Haki"]="Tự Chạm Bệ Haki",
+["Auto Trade Azure Ember"]="Tự Đổi Azure Ember",
+["Auto Trade Bone"]="Tự Đổi Xương",
+["Auto Translate"]="Tự Dịch",
+["Auto Trial"]="Tự Làm Trial",
+["Auto Trial Draco"]="Tự Làm Trial Draco",
+["Auto Turn On Buso"]="Tự Bật Buso",
+["Auto Turn On Observation"]="Tự Bật Ken",
+["Auto Turn On V3"]="Tự Bật V3",
+["Auto Turn On V3 Near Door"]="Tự Bật V3 Gần Cửa",
+["Auto Turn On V4"]="Tự Bật V4",
+["Auto Tushita"]="Tự Lấy Tushita",
+["Auto Tween To Event Fishing Spot"]="Tự Bay Tới Điểm Câu Sự Kiện",
+["Auto UP Observation V2"]="Tự Nâng Ken V2",
+["Auto Upgrade Gun Inventory"]="Tự Nâng Cấp Súng Trong Kho",
+["Auto Upgrade Race V2-V3"]="Tự Nâng Tộc V2-V3",
+["Auto Upgrade Race V2-V3 Draco"]="Tự Nâng Tộc V2-V3 Draco",
+["Auto Upgrade Sword Inventory"]="Tự Nâng Cấp Kiếm Trong Kho",
+["Auto Yama"]="Tự Lấy Yama",
+["Auto Yoru Mini"]="Tự Lấy Yoru Mini",
+["Auto Yoru Mini (Hop Server)"]="Tự Lấy Yoru Mini (Đổi Server)",
+["Auto rejoin Disconnect"]="Tự Vào Lại Khi Mất Kết Nối",
+["Banana Hub Notification"]="Thông Báo",
+["Black Leg"]="Black Leg",
+["Black Screen"]="Màn Hình Đen",
+["Blox Fruit"]="Blox Fruit",
+["Blox Fruit Sniper Shop"]="Cửa Hàng Sniper Trái",
+["Boost Fps"]="Tăng FPS",
+["Bring All Mobs"]="Gom Toàn Bộ Quái",
+["Bring Mob"]="Gom Quái",
+["Bring Mob Count"]="Số Lượng Quái Gom",
+["Buso Haki [ $25,000 Beli ]"]="Buso Haki [ $25,000 Beli ]",
+["Buy Blox Fruit Sniper Shop"]="Mua Ở Cửa Hàng Sniper Trái",
+["Buy Dual Flintlock"]="Mua Dual Flintlock",
+["Buy Race Cyborg"]="Mua Tộc Cyborg",
+["Buy Race Ghoul"]="Mua Tộc Ghoul",
+["Buy Spy"]="Mua Spy",
+["Change JumpPower"]="Đổi Sức Nhảy",
+["Change Size Reel"]="Đổi Kích Thước Cuộn",
+["Change Speed Boat"]="Đổi Tốc Độ Thuyền",
+["Change Team"]="Đổi Phe",
+["Change WalkSpeed"]="Đổi Tốc Độ Chạy",
+["Collect Chest When Server Spawn\10God's Chalice or Fist of Darkness"]="Nhặt Rương Khi Server Có\10God's Chalice hoặc Fist of Darkness",
+["Copy Config"]="Sao Chép Cấu Hình",
+["Copy JobId"]="Sao Chép JobId",
+["Death Step"]="Death Step",
+["Distance Farm Aura"]="Khoảng Cách Aura Farm",
+["Distance Teleport Y"]="Khoảng Cách Dịch Chuyển Y",
+["Dragon Breath"]="Dragon Breath",
+["Dragon Talon"]="Dragon Talon",
+["Drive Boat To Hydra"]="Lái Thuyền Tới Hydra",
+["Drive Boat To Tiki"]="Lái Thuyền Tới Tiki",
+["ESP Berry"]="ESP Berry",
+["ESP Fruit"]="ESP Trái",
+["ESP Island"]="ESP Đảo",
+["ESP Player"]="ESP Người Chơi",
+["ESP Tab"]="Tab ESP",
+["Electric Claw"]="Electric Claw",
+["Electro"]="Electro",
+["Elite"]="Elite",
+["Eyes Summon Tyrant"]="Mắt Triệu Hồi Tyrant",
+["Farm Mastery"]="Farm Mastery",
+["Farm Material"]="Farm Nguyên Liệu",
+["Farm Observation"]="Farm Ken",
+["Farm Observation [ Hop Server ]"]="Farm Ken [ Đổi Server ]",
+["Farming"]="Farm",
+["Farming Other"]="Farm Khác",
+["Fishman Karate"]="Fishman Karate",
+["Fix UI Button Game"]="Sửa Nút UI Game",
+["Fly Boat"]="Thuyền Bay",
+["Frozen Dimension"]="Frozen Dimension",
+["Fruit and Raid and Dungeon Tab"]="Tab Trái, Raid và Dungeon",
+["Fully Event Prehistoric Island"]="Sự Kiện Đảo Tiền Sử Trọn Gói",
+["Fully Trial Draco"]="Trial Draco Trọn Gói",
+["Get Fruit In Inventory Low Beli"]="Lấy Trái Trong Kho Khi Ít Beli",
+["Get and Upgrade Items Tab"]="Tab Lấy & Nâng Cấp Đồ",
+["God Human"]="God Human",
+["Health %"]="Máu %",
+["Hop Find Berry"]="Đổi Server Tìm Berry",
+["Hop Find Darkbeard"]="Đổi Server Tìm Darkbeard",
+["Hop Find Dough King"]="Đổi Server Tìm Dough King",
+["Hop Find Katakuri"]="Đổi Server Tìm Katakuri",
+["Hop Server"]="Đổi Server",
+["Hop Server Find Boss"]="Đổi Server Tìm Boss",
+["Hop Server Find Boss Cursed Captain"]="Đổi Server Tìm Boss Cursed Captain",
+["Hop Server Less People"]="Đổi Server Ít Người",
+["Hop Server [ Haki color or Legendary Sword]"]="Đổi Server [ Màu Haki hoặc Kiếm Huyền Thoại ]",
+["Hop Server [ Next Night or Near Full Moon > 2m ]"]="Đổi Server [ Đêm Sau hoặc Gần Trăng Tròn > 2p ]",
+["Hop Server [Trial Or Pull Lever]"]="Đổi Server [Trial hoặc Kéo Cần Gạt]",
+["Hop Sever Raid"]="Đổi Server Raid",
+["Ignore Attack Katakuri"]="Bỏ Qua Đánh Katakuri",
+["Ignore Collect Bone [ Fully ]"]="Bỏ Qua Nhặt Xương [ Trọn Gói ]",
+["Ignore Craft Volcanic Magnet [ Fully Draco ]"]="Bỏ Qua Chế Volcanic Magnet [ Draco Trọn Gói ]",
+["Ignore Craft Volcanic Magnet [ Fully ]"]="Bỏ Qua Chế Volcanic Magnet [ Trọn Gói ]",
+["Input Discord Ping (Everyone/ID)"]="Nhập Ping Discord (Everyone/ID)",
+["Input JobId Normal And JobId win"]="Nhập JobId Thường Và JobId win",
+["Input JumpPower"]="Nhập Sức Nhảy",
+["Input Url Webhook"]="Nhập URL Webhook",
+["Input WalkSpeed"]="Nhập Tốc Độ Chạy",
+["Join JobId"]="Vào JobId",
+["Just Use Skill when Player Active Ken"]="Chỉ Dùng Skill Khi Người Chơi Bật Ken",
+["Kill All Boss"]="Giết Mọi Boss",
+["Kill Aura Only Raid And Volcano"]="Kill Aura Chỉ Raid Và Núi Lửa",
+["Kill Aura With DragonStorm"]="Kill Aura Với DragonStorm",
+["Kill Boss"]="Giết Boss",
+["Kill Mob"]="Giết Quái",
+["Kill players When complete Trial"]="Giết Người Chơi Khi Xong Trial",
+["Load config in Web"]="Tải Cấu Hình Từ Web",
+["LocalPlayer"]="Người Chơi",
+["Min Player Join Dungeon"]="Số Người Tối Thiểu Vào Dungeon",
+["Mirage"]="Mirage",
+["Moon"]="Trăng",
+["Multi Find Leviathan"]="Tìm Leviathan Nhiều Người",
+["Multi Trial"]="Trial Nhiều Người",
+["Next Time Spawn Fist of Darkness or God's Chalice"]="Lần Sau Xuất Hiện Fist of Darkness hoặc God's Chalice",
+["No Frog"]="Không Ếch",
+["Noclip"]="Xuyên Tường",
+["Noti Profile"]="Thông Báo Hồ Sơ",
+["Observation haki [ $750,000 Beli ]"]="Ken Haki [ $750,000 Beli ]",
+["Open Color"]="Mở Màu",
+["Open Devil Fruit Shop"]="Mở Cửa Hàng Trái Ác Quỷ",
+["Open Devil Fruit Shop Mirage"]="Mở Cửa Hàng Trái Ác Quỷ Mirage",
+["Open Easter Shop"]="Mở Cửa Hàng Phục Sinh",
+["Open Gui Server Browser (Low Player and Ping)"]="Mở Danh Sách Server (Ít Người, Ping Thấp)",
+["Open Title"]="Mở Danh Hiệu",
+["PVP Tab"]="Tab PVP",
+["Ping Everyone/Id Discord"]="Ping Everyone/ID Discord",
+["PlaceId: "]="PlaceId: ",
+["Prehistoric Island"]="Đảo Tiền Sử",
+["Push Data To Web ( just push when join game,if push again plz rejoin )"]="Đẩy Dữ Liệu Lên Web ( chỉ đẩy khi vào game, muốn đẩy lại hãy vào lại game )",
+["Random Devil Fruit"]="Trái Ác Quỷ Ngẫu Nhiên",
+["Redeem Code"]="Nhập Code",
+["Refresh Boss"]="Làm Mới Boss",
+["Refresh Player"]="Làm Mới Người Chơi",
+["Remove Notifications"]="Xoá Thông Báo",
+["Reroll Race"]="Đổi Tộc",
+["Reset Character Buy Boat"]="Reset Nhân Vật Khi Mua Thuyền",
+["Reset Stats"]="Reset Điểm",
+["Reset Teleport [ Beta ]"]="Reset Dịch Chuyển [ Beta ]",
+["Sanguine Art"]="Sanguine Art",
+["Save Position Fishing"]="Lưu Vị Trí Câu Cá",
+["Sea Event Tab"]="Tab Sự Kiện Biển",
+["Select Account Join"]="Chọn Tài Khoản Vào",
+["Select Bait"]="Chọn Mồi",
+["Select Boat"]="Chọn Thuyền",
+["Select Boss"]="Chọn Boss",
+["Select Card Priority"]="Chọn Thẻ Ưu Tiên",
+["Select Difficulty"]="Chọn Độ Khó",
+["Select Friend"]="Chọn Bạn",
+["Select Gear V4"]="Chọn Gear V4",
+["Select Island"]="Chọn Đảo",
+["Select Material"]="Chọn Nguyên Liệu",
+["Select Method Aimbot"]="Chọn Kiểu Ngắm",
+["Select Method Farm"]="Chọn Kiểu Farm",
+["Select Method Farm Mastery"]="Chọn Kiểu Farm Mastery",
+["Select Method Hop CDK"]="Chọn Kiểu Đổi Server CDK",
+["Select Method Kill Golem"]="Chọn Kiểu Giết Golem",
+["Select Mob"]="Chọn Quái",
+["Select Npc"]="Chọn NPC",
+["Select Owner Boat Beast Hunter Shoot Heart"]="Chọn Chủ Thuyền Beast Hunter Bắn Tim",
+["Select Owner Boat Find Leviathan"]="Chọn Chủ Thuyền Tìm Leviathan",
+["Select Player Multi Raid"]="Chọn Người Chơi Raid Nhiều Người",
+["Select Player PVP"]="Chọn Người Chơi PVP",
+["Select Players Multi"]="Chọn Nhiều Người Chơi",
+["Select Quest Fishing"]="Chọn Nhiệm Vụ Câu Cá",
+["Select Raid"]="Chọn Raid",
+["Select Rarity Fruit"]="Chọn Độ Hiếm Trái",
+["Select Sea Events"]="Chọn Sự Kiện Biển",
+["Select Stats"]="Chọn Điểm Cộng",
+["Select Team"]="Chọn Phe",
+["Select Weapon"]="Chọn Vũ Khí",
+["Select Weapon Attack Trial"]="Chọn Vũ Khí Đánh Trial",
+["Select Weapon Dungeon"]="Chọn Vũ Khí Dungeon",
+["Select Weapon Kill Golem"]="Chọn Vũ Khí Giết Golem",
+["Select Weapons Fix Lava"]="Chọn Vũ Khí Sửa Dung Nham",
+["Select Weapons Use Skill"]="Chọn Vũ Khí Dùng Skill",
+["Select Zone"]="Chọn Khu Vực",
+["Set Delay "]="Đặt Độ Trễ ",
+["Setting Farm"]="Cài Đặt Farm",
+["Setting Hold and Select Skill"]="Cài Đặt Giữ Và Chọn Skill",
+["Setting Tab"]="Tab Cài Đặt",
+["Sharkman Karate"]="Sharkman Karate",
+["Shop"]="Cửa Hàng",
+["Show Item"]="Hiện Vật Phẩm",
+["Show win Status UI"]="Hiện Thanh Trạng Thái win",
+["Skyjump [ $10,000 Beli ]"]="Skyjump [ $10,000 Beli ]",
+["Soru [ $100,000 Beli ]"]="Soru [ $100,000 Beli ]",
+["Spam Join"]="Spam Vào",
+["Speed Boat Auto Drive"]="Tốc Độ Thuyền Tự Lái",
+["Speed Tween "]="Tốc Độ Bay ",
+["Stack Farming"]="Farm Chồng",
+["Stack Train With Trial Race"]="Luyện Chồng Cùng Trial Tộc",
+["Start Farm"]="Bắt Đầu Farm",
+["Status And Server"]="Trạng Thái & Server",
+["Status Fishing :"]="Trạng Thái Câu Cá :",
+["Status SPY"]="Trạng Thái SPY",
+["Stop Tween"]="Dừng Bay",
+["Summon Darkbeard"]="Triệu Hồi Darkbeard",
+["Summon Dough King"]="Triệu Hồi Dough King",
+["Summon Katakuri"]="Triệu Hồi Katakuri",
+["Summon Soul Reaper"]="Triệu Hồi Soul Reaper",
+["SuperHuman"]="SuperHuman",
+["Tab Webhook"]="Webhook",
+["Teleport Acient Clock"]="Dịch Chuyển Acient Clock",
+["Teleport Boat Other CFrame if Rough Sea"]="Dịch Chuyển Thuyền Sang CFrame Khác Nếu Biển Động",
+["Teleport Frozen Dimension"]="Dịch Chuyển Frozen Dimension",
+["Teleport Mirage"]="Dịch Chuyển Mirage",
+["Teleport New World"]="Dịch Chuyển Thế Giới 2",
+["Teleport Old World"]="Dịch Chuyển Thế Giới 1",
+["Teleport Player"]="Dịch Chuyển Tới Người Chơi",
+["Teleport Prehistoric Island"]="Dịch Chuyển Đảo Tiền Sử",
+["Teleport Thid Sea"]="Dịch Chuyển Thế Giới 3",
+["Teleport To Fruit"]="Dịch Chuyển Tới Trái",
+["Teleport To Fruit [ Hop Server ]"]="Dịch Chuyển Tới Trái [ Đổi Server ]",
+["Teleport To Island"]="Dịch Chuyển Tới Đảo",
+["Teleport To Kitsune Island"]="Dịch Chuyển Tới Đảo Kitsune",
+["Teleport To Npc"]="Dịch Chuyển Tới NPC",
+["Teleport Y if low health"]="Dịch Chuyển Y Khi Ít Máu",
+["Teleport your boat to current Position"]="Dịch Chuyển Thuyền Tới Vị Trí Hiện Tại",
+["Time Delay Kill"]="Thời Gian Trễ Khi Giết",
+["Time Hop Server"]="Thời Gian Đổi Server",
+["Timer"]="Bộ Đếm",
+["Timer Server"]="Bộ Đếm Server",
+["Toggle GUI"]="Bật/Tắt Menu",
+["Tween Boat To Frozen Dimension"]="Bay Thuyền Tới Frozen Dimension",
+["Tween Safe if have Items"]="Bay An Toàn Nếu Có Vật Phẩm",
+["Tween Until Have Sea Event"]="Bay Cho Tới Khi Có Sự Kiện Biển",
+["Upgrade Race Tab"]="Tab Nâng Cấp Tộc",
+["Use Click M1 Fruit For Sea Event"]="Dùng Click M1 Trái Cho Sự Kiện Biển",
+["Use Click M1 Fruit Leviathan"]="Dùng Click M1 Trái Cho Leviathan",
+["Use Click M1 Skull Guitar For Sea Event"]="Dùng Click M1 Skull Guitar Cho Sự Kiện Biển",
+["Use Click M1 Skull Guitar Leviathan"]="Dùng Click M1 Skull Guitar Cho Leviathan",
+["Use Dragonstorm For Sea Event"]="Dùng Dragonstorm Cho Sự Kiện Biển",
+["Use Method Teleport [ Risk ]"]="Dùng Dịch Chuyển [ Rủi Ro ]",
+["Use Portal Teleport"]="Dùng Cổng Dịch Chuyển",
+["Use Skill when Kill Player"]="Dùng Skill Khi Giết Người Chơi",
+["Use Submarine Teleport"]="Dùng Tàu Ngầm Dịch Chuyển",
+["Use Your Boat Beast Hunter"]="Dùng Thuyền Của Bạn Cho Beast Hunter",
+["Use skill fast dont hold"]="Dùng Skill Nhanh Không Giữ",
+["Value Collect Chest to Hop"]="Số Rương Nhặt Để Đổi Server",
+["Value Damage Multi Segments"]="Giá Trị Sát Thương Nhiều Đoạn",
+["Value Speed Boat"]="Giá Trị Tốc Độ Thuyền",
+["Value Speed Fly Boat"]="Giá Trị Tốc Độ Thuyền Bay",
+["Value Speed Tween Boat"]="Giá Trị Tốc Độ Bay Thuyền",
+["Values Azure Ember"]="Số Lượng Azure Ember",
+["Volcano Event Tab"]="Tab Sự Kiện Núi Lửa",
+["Walk On Water"]="Đi Trên Nước",
+["Webhook Destroy IDK"]="Webhook Phá IDK",
+["Webhook Find Leviathan"]="Webhook Tìm Leviathan",
+["Webhook Find Mirage"]="Webhook Tìm Mirage",
+["Webhook Find Prehistoric Island"]="Webhook Tìm Đảo Tiền Sử",
+["Webhook Store Fruit"]="Webhook Cất Trái",
+["White Screen"]="Màn Hình Trắng",
+["Will Back When over 10km"]="Tự Quay Về Khi Xa Hơn 10km",
+["Language"]="Ngôn Ngữ",
+-- descriptions / notifications
+["Account Start Dungeon"]="Tài Khoản Bắt Đầu Dungeon",
+["Auto Attack Mob and go next Floor"]="Tự đánh quái và qua tầng kế tiếp",
+["Auto Craft and Auto Find and Auto Attack and Fix\10 Auto Trial and auto Train Race and Buy Gear and Choose Gear"]="Tự chế, tự tìm, tự đánh và sửa\10Tự làm Trial, tự luyện tộc, mua và chọn Gear",
+["Beli >= 2m"]="Beli >= 2m",
+["Beli >= 500k"]="Beli >= 500k",
+["Change Race Draco plz"]="Hãy đổi tộc Draco",
+["Dodge Only Skill Kameha and waterbeam"]="Chỉ né skill Kameha và waterbeam",
+["Done Craft Volcanic Magnet"]="Đã chế xong Volcanic Magnet",
+["Done Get Rainbow Haki"]="Đã lấy xong Haki Cầu Vồng",
+["Done Pull Lever"]="Đã kéo xong cần gạt",
+["Done Shark Anchor"]="Đã xong Shark Anchor",
+["Done Trial"]="Đã xong Trial",
+["Done V3"]="Đã xong V3",
+["Done V3 Draco"]="Đã xong V3 Draco",
+["Frag >= 5k"]="Frag >= 5k",
+["Frozen Dimension Spawned"]="Frozen Dimension đã xuất hiện",
+["Full Sword Legendary"]="Đủ Kiếm Huyền Thoại",
+["Gather every same-name mob in range (up to 40) instead of Bring Mob Count"]="Gom mọi quái cùng tên trong tầm (tối đa 40) thay vì theo Số Lượng Quái Gom",
+["Get Tushita and Yama"]="Lấy Tushita và Yama",
+["Hop Full Moon"]="Đổi Server Tìm Trăng Tròn",
+["Hop if u have God chalice and teleport in safezone"]="Đổi server nếu có God's Chalice và dịch chuyển vào vùng an toàn",
+["It may take a bit longer to translate the first time."]="Lần dịch đầu tiên có thể hơi lâu.",
+["Mastery >= 350"]="Mastery >= 350",
+["Mirage Island Spawned"]="Đảo Mirage đã xuất hiện",
+["Not Support Material"]="Không hỗ trợ nguyên liệu",
+["Not Valkyrie Helm or not Mirror Fractal"]="Không có Valkyrie Helm hoặc Mirror Fractal",
+["Not have Prehistoric Island"]="Chưa có Đảo Tiền Sử",
+["Only Farm Boat and Fish and TerrorShark"]="Chỉ farm Thuyền, Cá và TerrorShark",
+["Only Farm Boat and Seabeast"]="Chỉ farm Thuyền và Seabeast",
+["Please enable the damage counter so I can calculate the damage dealt to that segment.\10plz Turn on multi Segments first."]="Hãy bật bộ đếm sát thương để tính sát thương lên đoạn đó.\10Hãy bật nhiều đoạn trước.",
+["Plz Turn Off"]="Hãy tắt",
+["Prehistoric Island Spawned"]="Đảo Tiền Sử đã xuất hiện",
+["Rip Indra Dont Spawn"]="Rip Indra chưa xuất hiện",
+["Show what the script is doing at the top of the screen"]="Hiện script đang làm gì ở đầu màn hình",
+["Successfully Copy Config"]="Đã sao chép cấu hình",
+["Successfully Fire Shoot Heart Leviathan"]="Đã bắn tim Leviathan",
+["Turn On Attack Darkbeard Plz"]="Hãy bật Đánh Darkbeard",
+["Turn On Attack Dough King Plz"]="Hãy bật Đánh Dough King",
+["Turn On Attack Soul Reaper Plz"]="Hãy bật Đánh Soul Reaper",
+["Turn On Auto Attack Leviathan, plz"]="Hãy bật Tự Đánh Leviathan",
+["Turn On Auto Get Cyborg plz"]="Hãy bật Tự Lấy Cyborg",
+["Turn On Auto Raid Plz"]="Hãy bật Tự Raid",
+["Turn On Farm Observation plz"]="Hãy bật Farm Ken",
+["Turn On Kill Boss plz"]="Hãy bật Giết Boss",
+["Turn On Start Farm Plz"]="Hãy bật Bắt Đầu Farm",
+["Turn on before Start Attack and Turn on Auto Trial"]="Bật trước khi bắt đầu đánh và bật Tự Làm Trial",
+["Waint Raid Castle"]="Đang chờ Raid Castle",
+["Waiting 20s for check raid castle if dont have will Server"]="Chờ 20s kiểm tra Raid Castle, nếu không có sẽ đổi server",
+["Waiting Berry spawn"]="Đang chờ Berry xuất hiện",
+["Waiting Boss Captain Elephant"]="Đang chờ Boss Captain Elephant",
+["Waiting Boss Spawn"]="Đang chờ Boss xuất hiện",
+["Wating Boss Spawn"]="Đang chờ Boss xuất hiện",
+["Waiting Elite Hunter"]="Đang chờ Elite Hunter",
+["Wating Fruit"]="Đang chờ Trái",
+["When Kill Boat and Fish and TerrorShark use Dragonstorm\10Kill Seabeast use Seabeast"]="Khi giết Thuyền, Cá và TerrorShark dùng Dragonstorm\10Giết Seabeast dùng Seabeast",
+["When there's a sea event, it will stop to fight, and after finishing the fight, it will continue tweening"]="Khi có sự kiện biển sẽ dừng lại đánh, đánh xong sẽ tiếp tục bay",
+["[You already own this item.]"]="[Bạn đã sở hữu vật phẩm này.]",
+["auto Start Event and Auto kill golem, Auto Fix Volcano"]="Tự bắt đầu sự kiện, tự giết golem, tự sửa núi lửa",
+["if u spawn in tiki it will reset for buy boat"]="Nếu xuất hiện ở Tiki sẽ reset để mua thuyền",
+["u can change value hop chest in Tab Farming Other"]="Có thể đổi số rương để đổi server ở tab Farm Khác",
+["u haved Yoru Mini"]="Bạn đã có Yoru Mini",
+["u need have 3 haki legendary,\10it will auto chest, kill Elite Hunter Find Chalice,\10Summon And Kill Rip Indra"]="Cần có 3 haki huyền thoại,\10sẽ tự nhặt rương, giết Elite Hunter tìm Chalice,\10Triệu hồi và giết Rip Indra",
+["will auto turn on race \10if have players near door"]="Tự bật tộc \10nếu có người chơi gần cửa",
+["Recommended: 350. If you\226\128\153re farming spots close to each other, use a higher speed"]="Khuyến nghị: 350. Nếu các điểm farm gần nhau, hãy dùng tốc độ cao hơn",
+["There\226\128\153s still a chance of a misclick"]="Vẫn có khả năng bấm nhầm",
+["That's enough training for today... Come back tomorrow and we can continue.\10 or dont support Belt Currently"]="Hôm nay luyện đủ rồi... Mai quay lại luyện tiếp nhé.\10 hoặc hiện chưa hỗ trợ Belt",
+["Turn On after Status Full Moon|( Will Full Moon In >= 0 Minutes )"]="Bật sau khi trạng thái là Trăng Tròn|( Trăng Tròn sau >= 0 phút )",
+}
+
+Lib.Lang = "en"
+local refreshers = {}
+
+local function tr(s)
+	if Lib.Lang == "vi" and type(s) == "string" then
+		return VI[s] or s
+	end
+	return s
+end
+Lib.tr = tr
+
+local function bind(fn)
+	pcall(fn)
+	refreshers[#refreshers + 1] = fn
+end
+
+function Lib.SetLanguage(code)
+	Lib.Lang = (code == "vi" or code == "Tiếng Việt") and "vi" or "en"
+	for _, fn in ipairs(refreshers) do
+		pcall(fn)
+	end
+end
 local conns = {}
 local pending = {}
 local flushed = false
@@ -707,7 +1213,7 @@ function Lib.CreateNoti(a, b)
 		BackgroundTransparency = 1,
 		Size = UDim2.new(1, 0, 0, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
-		Text = tostring(cfg.Title or "Notice"),
+		Text = tr(tostring(cfg.Title or "Notice")),
 		Font = Enum.Font.GothamBold,
 		TextSize = 13,
 		TextColor3 = Theme.Accent,
@@ -719,7 +1225,7 @@ function Lib.CreateNoti(a, b)
 		BackgroundTransparency = 1,
 		Size = UDim2.new(1, 0, 0, 0),
 		AutomaticSize = Enum.AutomaticSize.Y,
-		Text = tostring(cfg.Desc or ""),
+		Text = tr(tostring(cfg.Desc or "")),
 		Font = Enum.Font.Gotham,
 		TextSize = 12,
 		TextColor3 = Theme.Text,
@@ -753,6 +1259,7 @@ function Lib.Destroy()
 		end)
 	end
 	conns = {}
+	refreshers = {}
 	purge()
 	Lib._gui, Lib._aux = nil, nil
 end
@@ -811,7 +1318,7 @@ function Lib.CreateMain(a, b)
 		Position = UDim2.new(0, 14, 0, 4),
 		Size = UDim2.new(1, -90, 0, 18),
 		RichText = true,
-		Text = '<font color="#7C5CFF"><b>W</b></font>  <b>' .. esc(cfg.Title or "Menu") .. "</b>",
+		Text = '<font color="#7C5CFF"><b>win</b></font>  <b>' .. esc(cfg.Title or "Menu") .. "</b>",
 		Font = Enum.Font.Gotham,
 		TextSize = 14,
 		TextColor3 = Theme.Text,
@@ -865,7 +1372,8 @@ function Lib.CreateMain(a, b)
 		BackgroundTransparency = 1,
 	}, frame)
 	local searchW = twoCols and 130 or 90
-	local search = new("TextBox", {
+	local search
+	search = new("TextBox", {
 		Name = "Search",
 		AnchorPoint = Vector2.new(0, 0.5),
 		Position = UDim2.new(0, 10, 0.5, 0),
@@ -953,9 +1461,9 @@ function Lib.CreateMain(a, b)
 		Position = UDim2.new(0, 12, 0.5, 0),
 		Size = UDim2.fromOffset(40, 40),
 		BackgroundColor3 = Theme.Accent,
-		Text = "W",
+		Text = "win",
 		Font = Enum.Font.GothamBold,
-		TextSize = 18,
+		TextSize = 14,
 		TextColor3 = Theme.Bg,
 		AutoButtonColor = false,
 	}, Lib._aux)
@@ -964,13 +1472,19 @@ function Lib.CreateMain(a, b)
 		Lib.SetVisible(not gui.Enabled)
 	end)
 
+	bind(function()
+		search.PlaceholderText = Lib.Lang == "vi" and "Tìm kiếm..." or "Search..."
+	end)
+
 	local function applyFilter(page)
 		local q = string.lower(search.Text or "")
 		for _, sec in ipairs(page.sections) do
 			local shown = 0
 			local secMatch = q == "" or string.find(string.lower(sec.name), q, 1, true) ~= nil
+				or string.find(string.lower(tr(sec.name)), q, 1, true) ~= nil
 			for _, r in ipairs(sec.rows) do
 				local ok = secMatch or string.find(r.key, q, 1, true) ~= nil
+					or string.find(string.lower(tr(r.title or "")), q, 1, true) ~= nil
 				r.frame.Visible = ok
 				if ok then
 					shown = shown + 1
@@ -1017,6 +1531,9 @@ function Lib.CreateMain(a, b)
 			AutoButtonColor = false,
 			LayoutOrder = #win.Pages + 1,
 		}, tabs)
+		bind(function()
+			page.button.Text = tr(pageName)
+		end)
 		new("UIPadding", { PaddingLeft = UDim.new(0, 10), PaddingRight = UDim.new(0, 10) }, page.button)
 		page.underline = new("Frame", {
 			AnchorPoint = Vector2.new(0.5, 1),
@@ -1140,6 +1657,9 @@ function Lib.CreateMain(a, b)
 				TextTruncate = Enum.TextTruncate.AtEnd,
 				LayoutOrder = 2,
 			}, header)
+			bind(function()
+				titleLbl.Text = tr(name)
+			end)
 			new("UISizeConstraint", { MaxSize = Vector2.new(math.max(60, colW - 80), math.huge) }, titleLbl)
 			local barR = new("Frame", {
 				Size = UDim2.fromOffset(24, 4),
@@ -1179,29 +1699,32 @@ function Lib.CreateMain(a, b)
 					LayoutOrder = sec._n,
 				}, body)
 				corner(row, 6)
-				sec.rows[#sec.rows + 1] = { frame = row, key = string.lower(title) }
+				sec.rows[#sec.rows + 1] = { frame = row, key = string.lower(title), title = title }
 				return row
 			end
 
 			-- wrapped title (+ optional dim description) with room reserved for the control on the right
 			local function addTitle(row, title, desc, rightW)
-				local text = esc(title)
-				if desc ~= nil and tostring(desc) ~= "" then
-					text = text .. "\n<font size=\"11\" color=\"#9C94B0\">" .. esc(desc) .. "</font>"
-				end
 				local lbl = new("TextLabel", {
 					BackgroundTransparency = 1,
 					Position = UDim2.new(0, 10, 0, 0),
 					Size = UDim2.new(1, -(rightW + 24), 0, 0),
 					AutomaticSize = Enum.AutomaticSize.Y,
 					RichText = true,
-					Text = text,
+					Text = "",
 					TextWrapped = true,
 					Font = Enum.Font.GothamMedium,
 					TextSize = 13,
 					TextColor3 = Theme.Text,
 					TextXAlignment = Enum.TextXAlignment.Left,
 				}, row)
+				bind(function()
+					local text = esc(tr(title))
+					if desc ~= nil and tostring(desc) ~= "" then
+						text = text .. "\n<font size=\"11\" color=\"#9C94B0\">" .. esc(tr(tostring(desc))) .. "</font>"
+					end
+					lbl.Text = text
+				end)
 				new("UIPadding", { PaddingTop = UDim.new(0, 8), PaddingBottom = UDim.new(0, 8) }, lbl)
 				new("UISizeConstraint", { MinSize = Vector2.new(0, 34) }, lbl)
 				row.AutomaticSize = Enum.AutomaticSize.Y
@@ -1340,7 +1863,7 @@ function Lib.CreateMain(a, b)
 					Position = UDim2.new(0, 10, 0, 0),
 					Size = UDim2.new(1, -20, 0, 0),
 					AutomaticSize = Enum.AutomaticSize.Y,
-					Text = title,
+					Text = tr(title),
 					TextWrapped = true,
 					Font = Enum.Font.Gotham,
 					TextSize = 12,
@@ -1383,17 +1906,20 @@ function Lib.CreateMain(a, b)
 				local value = snap(tonumber(scfg.Default) or min)
 
 				local row = newRow("Frame", title, 54)
-				new("TextLabel", {
+				local sTitle = new("TextLabel", {
 					BackgroundTransparency = 1,
 					Position = UDim2.new(0, 10, 0, 4),
 					Size = UDim2.new(1, -92, 0, 24),
-					Text = title,
+					Text = tr(title),
 					Font = Enum.Font.GothamMedium,
 					TextSize = 13,
 					TextColor3 = Theme.Text,
 					TextXAlignment = Enum.TextXAlignment.Left,
 					TextTruncate = Enum.TextTruncate.AtEnd,
 				}, row)
+				bind(function()
+					sTitle.Text = tr(title)
+				end)
 				local box = new("TextBox", {
 					AnchorPoint = Vector2.new(1, 0),
 					Position = UDim2.new(1, -10, 0, 6),
@@ -1859,6 +2385,7 @@ end
 
 return Lib
 end)()
+pcall(A.SetLanguage, Settings["Language"] or "vi")
 Main = guardUI(A.CreateMain({ Title = "Blox Fruit", Desc = " - Blox Fruit" }), "Main")
 PageShop = Main.CreatePage({ Page_Name = "Shop", Page_Title = "Shop" })
 getgenv().Options = A.Options
@@ -2269,13 +2796,13 @@ SectionShopAbilities.CreateButton({ Title = "Soru [ $100,000 Beli ]" }, function
 	game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("BuyHaki", "Soru")
 end)
 PageStatusAndServer = Main.CreatePage({ Page_Name = "Status And Server", Page_Title = "Status And Server" })
--- ===================== W Status UI (v4) =====================
+-- ===================== win Status UI (v4) =====================
 do
 	local Players = game:GetService("Players")
 	local lp = Players.LocalPlayer
 	local env = getgenv()
 
-	local UI_KEY = "Show W Status UI"
+	local UI_KEY = "Show win Status UI"
 	local BLUE = Color3.fromRGB(70, 140, 255)
 	local BG = Color3.fromRGB(10, 14, 26)
 
@@ -2711,7 +3238,7 @@ do
 		return l
 	end
 
-	makeLabel("W  STATUS", ACCENT, 11, Enum.Font.GothamBold, 1)
+	makeLabel("win  STATUS", ACCENT, 11, Enum.Font.GothamBold, 1)
 	local statusLabel = makeLabel("...", Color3.fromRGB(245, 241, 250), 15, Enum.Font.GothamMedium, 2)
 
 	local lastStatus
@@ -2736,9 +3263,9 @@ do
 	end)
 
 	-- ---------- Toggle ở đầu tab Status And Server ----------
-	local SectionStatusUI = PageStatusAndServer.CreateSection("W Status UI")
+	local SectionStatusUI = PageStatusAndServer.CreateSection("win Status UI")
 	SectionStatusUI.CreateToggle({
-		Title = "Show W Status UI",
+		Title = "Show win Status UI",
 		Desc = "Show what the script is doing at the top of the screen",
 		Default = Settings[UI_KEY] ~= false,
 	}, function(v)
@@ -2746,7 +3273,7 @@ do
 		gui.Enabled = v
 	end)
 end
--- ===================== end W Status UI =====================
+-- ===================== end win Status UI =====================
 SectionStatus = PageStatusAndServer.CreateSection("Status")
 TimerLabel = SectionStatus.CreateLabel({ Title = "Timer" })
 TimerServerLabel = SectionStatus.CreateLabel({ Title = "Timer Server" })
@@ -3637,7 +4164,7 @@ end)
 StatusPlaceId = SectionServer.CreateLabel({ Title = "PlaceId: " .. game.PlaceId })
 local G = ""
 SectionServer.CreateBox(
-	{ Title = "Input JobId Normal And JobId W", Placeholder = "Type here", Number = false, Default = nil },
+	{ Title = "Input JobId Normal And JobId win", Placeholder = "Type here", Number = false, Default = nil },
 	function(f)
 		G = f
 	end
@@ -7855,7 +8382,7 @@ MasteryFarmSection.CreateToggle(
 	function(V)
 		SaveSettings("Farm Mastery", V)
 		if V and not Settings["Start Farm"] then
-			A.CreateNoti({ Title = "W", Desc = "Turn On Start Farm Plz", ShowTime = 5 })
+			A.CreateNoti({ Title = "win", Desc = "Turn On Start Farm Plz", ShowTime = 5 })
 		end
 	end
 )
@@ -7877,7 +8404,7 @@ FarmingMaterialSection.CreateToggle(
 	function(V)
 		SaveSettings("Farm Material", V)
 		if V and not Settings["Start Farm"] then
-			A.CreateNoti({ Title = "W", Desc = "Turn On Start Farm Plz", ShowTime = 5 })
+			A.CreateNoti({ Title = "win", Desc = "Turn On Start Farm Plz", ShowTime = 5 })
 		end
 	end
 )
@@ -8881,7 +9408,7 @@ BossSoulReaperSection.CreateToggle(
 	{ Title = "Summon Soul Reaper", Desc = nil, Default = Settings["Summon Soul Reaper"] or false },
 	function(f)
 		if f and not Settings["Attack Soul Reaper"] then
-			A.CreateNoti({ Title = "W", Desc = "Turn On Attack Soul Reaper Plz", ShowTime = 5 })
+			A.CreateNoti({ Title = "win", Desc = "Turn On Attack Soul Reaper Plz", ShowTime = 5 })
 		end
 		SaveSettings("Summon Soul Reaper", f)
 	end
@@ -8897,7 +9424,7 @@ BossDoughKingSection.CreateToggle(
 	{ Title = "Summon Dough King", Desc = nil, Default = Settings["Summon Dough King"] or false },
 	function(f)
 		if f and not Settings["Attack Dough King"] then
-			A.CreateNoti({ Title = "W", Desc = "Turn On Attack Dough King Plz", ShowTime = 5 })
+			A.CreateNoti({ Title = "win", Desc = "Turn On Attack Dough King Plz", ShowTime = 5 })
 		end
 		if f then
 			spawn(function()
@@ -8915,7 +9442,7 @@ BossDoughKingSection.CreateToggle(
 	{ Title = "Hop Find Dough King", Desc = nil, Default = Settings["Hop Find Dough King"] or false },
 	function(f)
 		if f and not Settings["Attack Dough King"] then
-			A.CreateNoti({ Title = "W", Desc = "Turn On Attack Dough King Plz", ShowTime = 5 })
+			A.CreateNoti({ Title = "win", Desc = "Turn On Attack Dough King Plz", ShowTime = 5 })
 		end
 		SaveSettings("Hop Find Dough King", f)
 	end
@@ -8931,7 +9458,7 @@ BossDarkbeardSection.CreateToggle(
 	{ Title = "Summon Darkbeard", Desc = nil, Default = Settings["Summon Darkbeard"] or false },
 	function(f)
 		if f and not Settings["Attack Darkbeard"] then
-			A.CreateNoti({ Title = "W", Desc = "Turn On Attack Darkbeard Plz", ShowTime = 5 })
+			A.CreateNoti({ Title = "win", Desc = "Turn On Attack Darkbeard Plz", ShowTime = 5 })
 		end
 		SaveSettings("Summon Darkbeard", f)
 	end
@@ -8940,7 +9467,7 @@ BossDarkbeardSection.CreateToggle(
 	{ Title = "Hop Find Darkbeard", Desc = nil, Default = Settings["Hop Find Darkbeard"] or false },
 	function(f)
 		if f and not Settings["Attack Darkbeard"] then
-			A.CreateNoti({ Title = "W", Desc = "Turn On Attack Darkbeard Plz", ShowTime = 5 })
+			A.CreateNoti({ Title = "win", Desc = "Turn On Attack Darkbeard Plz", ShowTime = 5 })
 		end
 		SaveSettings("Hop Find Darkbeard", f)
 	end
@@ -9776,7 +10303,7 @@ task.spawn(function()
 										return
 									else
 										A.CreateNoti({
-											Title = "W",
+											Title = "win",
 											Desc = "Waiting Elite Hunter",
 											ShowTime = 5,
 										})
@@ -10628,7 +11155,7 @@ function AutoQuestDojo()
 				getgenv().QuestTrainer = { BeltName = "Red", CountKillMob = 0 }
 			else
 				A.CreateNoti({
-					Title = "W",
+					Title = "win",
 					Desc = "That's enough training for today... Come back tomorrow and we can continue.\10 or dont support Belt Currently",
 					ShowTime = 5,
 				})
@@ -11210,7 +11737,7 @@ BerrySection.CreateToggle(
 								end
 							end
 						else
-							A.CreateNoti({ Title = "W", Desc = "Waiting Berry spawn", ShowTime = 5 })
+							A.CreateNoti({ Title = "win", Desc = "Waiting Berry spawn", ShowTime = 5 })
 							if Settings["Hop Find Berry"] then
 								HopServer()
 							end
@@ -11490,7 +12017,7 @@ function ObservationV2()
 					equiptool(NameWeapon(Settings["Select Weapon"]))
 				until not IsMobAlive(y) or not Settings["Auto UP Observation V2"]
 			else
-				A.CreateNoti({ Title = "W", Desc = "Waiting Boss Captain Elephant", ShowTime = 5 })
+				A.CreateNoti({ Title = "win", Desc = "Waiting Boss Captain Elephant", ShowTime = 5 })
 				wait(5)
 			end
 		elseif t:DistanceFromCharacter(Vector3.new(-12441.5908203125, 331.4884948730469, -7676.197265625)) < 10 then
@@ -11525,7 +12052,7 @@ function ObservationV2()
 								0
 							)
 						else
-							A.CreateNoti({ Title = "W", Desc = "Wating Fruit", ShowTime = 5 })
+							A.CreateNoti({ Title = "win", Desc = "Wating Fruit", ShowTime = 5 })
 							wait(3)
 						end
 					end
@@ -11599,7 +12126,7 @@ FarmObservationSection.CreateToggle(
 	},
 	function(y)
 		if y and not Settings["Farm Observation"] then
-			A.CreateNoti({ Title = "W", Desc = "Turn On Farm Observation plz", ShowTime = 5 })
+			A.CreateNoti({ Title = "win", Desc = "Turn On Farm Observation plz", ShowTime = 5 })
 		end
 		SaveSettings("Farm Observation [ Hop Server ]", y)
 	end
@@ -11831,7 +12358,7 @@ AutoKillBossSection.CreateToggle(
 	{ Title = "Kill All Boss", Desc = nil, Default = Settings["Kill All Boss"] or false },
 	function(y)
 		if y and not Settings["Kill Boss"] then
-			A.CreateNoti({ Title = "W", Desc = "Turn On Kill Boss plz", ShowTime = 5 })
+			A.CreateNoti({ Title = "win", Desc = "Turn On Kill Boss plz", ShowTime = 5 })
 		end
 		SaveSettings("Kill All Boss", y)
 	end
@@ -12159,7 +12686,7 @@ RaidsSection.CreateToggle(
 	{ Title = "Hop Sever Raid", Desc = nil, Default = Settings["Hop Sever Raid"] or false },
 	function(b)
 		if b and not Settings["Auto Raid"] then
-			A.CreateNoti({ Title = "W", Desc = "Turn On Auto Raid Plz", ShowTime = 5 })
+			A.CreateNoti({ Title = "win", Desc = "Turn On Auto Raid Plz", ShowTime = 5 })
 		end
 		SaveSettings("Hop Sever Raid", b)
 	end
@@ -13490,7 +14017,7 @@ function WarnOnce(b, l)
 	end
 	getgenv().__BFWarned[b] = tick()
 	pcall(function()
-		A.CreateNoti({ Title = "W", Desc = l, ShowTime = 5 })
+		A.CreateNoti({ Title = "win", Desc = l, ShowTime = 5 })
 	end)
 end
 function DetectSeaEvents(b)
@@ -13933,7 +14460,7 @@ ToggleFindMirage = FarmingSeaEventSection.CreateToggle(
 							getgenv().TweenBoat:Pause()
 							getgenv().TweenBoat:Cancel()
 						end
-						A.CreateNoti({ Title = "W", Desc = "Mirage Island Spawned", ShowTime = 5 })
+						A.CreateNoti({ Title = "win", Desc = "Mirage Island Spawned", ShowTime = 5 })
 						ToggleFindMirage:SetStage(false)
 						wait(5)
 					end
@@ -13965,7 +14492,7 @@ KitsuneEventSection.CreateToggle(
 	function(y)
 		if y then
 			A.CreateNoti({
-				Title = "W",
+				Title = "win",
 				Desc = "Turn On after Status Full Moon|( Will Full Moon In >= 0 Minutes )",
 				ShowTime = 5,
 			})
@@ -14416,7 +14943,7 @@ function AutoFindLeviathan()
 			getgenv().TweenBoatBack:Pause()
 			getgenv().TweenBoatBack:Cancel()
 		end
-		A.CreateNoti({ Title = "W", Desc = "Frozen Dimension Spawned", ShowTime = 5 })
+		A.CreateNoti({ Title = "win", Desc = "Frozen Dimension Spawned", ShowTime = 5 })
 		if getgenv().RespawnLeviathan and Settings["Webhook Find Leviathan"] then
 			getgenv().RespawnLeviathan = false
 			WebhookFindLeviathan()
@@ -14670,7 +15197,7 @@ LeviathanEventSection.CreateToggle(
 	},
 	function(s)
 		if s and not Settings["Auto Attack Leviathan"] then
-			A.CreateNoti({ Title = "W", Desc = "Turn On Auto Attack Leviathan, plz", ShowTime = 5 })
+			A.CreateNoti({ Title = "win", Desc = "Turn On Auto Attack Leviathan, plz", ShowTime = 5 })
 		end
 		SaveSettings("Attack Multi Segments Leviathan", s)
 	end
@@ -15015,7 +15542,7 @@ function ShootHeartLeviathan()
 				toTarget(b.Harpoon.Seat.CFrame)
 			end
 		else
-			A.CreateNoti({ Title = "W", Desc = "Successfully Fire Shoot Heart Leviathan", ShowTime = 5 })
+			A.CreateNoti({ Title = "win", Desc = "Successfully Fire Shoot Heart Leviathan", ShowTime = 5 })
 			wait(5)
 		end
 	end
@@ -15587,11 +16114,11 @@ end
 local b = { "V2InProgress", "V3InProgress", "V2TurnInReady", "V3TurnInReady" }
 function AutoUpgradeRaceDraco()
 	if game.Players.LocalPlayer.Data.Race.Value ~= "Draco" then
-		A.CreateNoti({ Title = "W", Desc = "Change Race Draco plz", ShowTime = 5 })
+		A.CreateNoti({ Title = "win", Desc = "Change Race Draco plz", ShowTime = 5 })
 		wait(5)
 		return
 	elseif DetectItemPlr("Primordial Reign") then
-		A.CreateNoti({ Title = "W", Desc = "Done V3 Draco", ShowTime = 5 })
+		A.CreateNoti({ Title = "win", Desc = "Done V3 Draco", ShowTime = 5 })
 		wait(5)
 		return
 	end
@@ -15851,7 +16378,7 @@ ToggleAutoTrialDraco = RaceDracoSection.CreateToggle(
 							end
 						else
 							if getgenv().DoneTrialDraco then
-								A.CreateNoti({ Title = "W", Desc = "Done Trial", ShowTime = 5 })
+								A.CreateNoti({ Title = "win", Desc = "Done Trial", ShowTime = 5 })
 								getgenv().DoneTrialDraco = false
 								ToggleAutoTrialDraco:SetStage(false)
 								return
@@ -15868,7 +16395,7 @@ ToggleAutoTrialDraco = RaceDracoSection.CreateToggle(
 								end
 							else
 								A.CreateNoti({
-									Title = "W",
+									Title = "win",
 									Desc = "Not have Prehistoric Island",
 									ShowTime = 5,
 								})
@@ -16840,7 +17367,7 @@ end
 function UpgradeRaceV2AndV3()
 	local m = CheckRace()
 	if m == " V3" then
-		A.CreateNoti({ Title = "W", Desc = "Done V3", ShowTime = 5 })
+		A.CreateNoti({ Title = "win", Desc = "Done V3", ShowTime = 5 })
 		wait(5)
 		return
 	end
@@ -16850,7 +17377,7 @@ function UpgradeRaceV2AndV3()
 	end
 	if m == " V1" then
 		if t.Data.Beli.Value < 500000 then
-			A.CreateNoti({ Title = "W", Desc = "Beli >= 500k", ShowTime = 5 })
+			A.CreateNoti({ Title = "win", Desc = "Beli >= 500k", ShowTime = 5 })
 			wait(5)
 			return
 		end
@@ -16932,7 +17459,7 @@ function UpgradeRaceV2AndV3()
 			game.ReplicatedStorage.Remotes.CommF_:InvokeServer("Wenlocktoad", "3")
 			return
 		elseif l == -1 then
-			A.CreateNoti({ Title = "W", Desc = "Beli >= 2m", ShowTime = 5 })
+			A.CreateNoti({ Title = "win", Desc = "Beli >= 2m", ShowTime = 5 })
 			wait(5)
 			return
 		end
@@ -16960,7 +17487,7 @@ function UpgradeRaceV2AndV3()
 					end
 				end
 			else
-				A.CreateNoti({ Title = "W", Desc = "Waiting Boss Spawn", ShowTime = 5 })
+				A.CreateNoti({ Title = "win", Desc = "Waiting Boss Spawn", ShowTime = 5 })
 				wait(5)
 			end
 		elseif l == "Mink V2" then
@@ -17101,7 +17628,7 @@ ToggleAutoGetFullyCyborg = RaceNormalSection.CreateToggle(
 	function(l)
 		SaveSettings("Auto Get Fully Cyborg", l)
 		if l and not Settings["Auto Get Cyborg"] then
-			A.CreateNoti({ Title = "W", Desc = "Turn On Auto Get Cyborg plz", ShowTime = 5 })
+			A.CreateNoti({ Title = "win", Desc = "Turn On Auto Get Cyborg plz", ShowTime = 5 })
 		end
 	end
 )
@@ -17117,7 +17644,7 @@ RaceNormalSection.CreateToggle(
 )
 function GetCyborg()
 	if game.ReplicatedStorage.Remotes.CommF_:InvokeServer("CyborgTrainer", "Check") == 2 then
-		A.CreateNoti({ Title = "W", Desc = "Plz Turn Off", ShowTime = 5 })
+		A.CreateNoti({ Title = "win", Desc = "Plz Turn Off", ShowTime = 5 })
 		wait(5)
 		return
 	end
@@ -17273,7 +17800,7 @@ function GetRaceGhoul()
 		or game.ReplicatedStorage.Remotes.CommF_:InvokeServer("Ectoplasm", "BuyCheck", 4, true) == 2
 		or game.ReplicatedStorage.Remotes.CommF_:InvokeServer("Ectoplasm", "Change", 4, true) == 1
 	then
-		A.CreateNoti({ Title = "W", Desc = "Plz Turn Off", ShowTime = 5 })
+		A.CreateNoti({ Title = "win", Desc = "Plz Turn Off", ShowTime = 5 })
 		wait(5)
 		return
 	end
@@ -17383,7 +17910,7 @@ function GetRaceGhoul()
 			if Settings["Hop Server Get Ghoul"] then
 				SpecialHop("Cursed Captain")
 			end
-			A.CreateNoti({ Title = "W", Desc = "Wating Boss Spawn", ShowTime = 5 })
+			A.CreateNoti({ Title = "win", Desc = "Wating Boss Spawn", ShowTime = 5 })
 			wait(5)
 		end
 	end
@@ -17550,7 +18077,7 @@ function CollectBlueGear()
 end
 function PullLeverV4()
 	if not CheckItemInventory("Valkyrie Helm") or not CheckItemInventory("Mirror Fractal") then
-		A.CreateNoti({ Title = "W", Desc = "Not Valkyrie Helm or not Mirror Fractal", ShowTime = 5 })
+		A.CreateNoti({ Title = "win", Desc = "Not Valkyrie Helm or not Mirror Fractal", ShowTime = 5 })
 		wait(5)
 		return
 	end
@@ -17618,7 +18145,7 @@ function PullLeverV4()
 				fireproximityprompt(l.Lever.Prompt.ProximityPrompt, 1)
 			end
 		else
-			A.CreateNoti({ Title = "W", Desc = "Done Pull Lever", ShowTime = 5 })
+			A.CreateNoti({ Title = "win", Desc = "Done Pull Lever", ShowTime = 5 })
 			wait(5)
 		end
 	end
@@ -18439,7 +18966,7 @@ function DetectQuestRainBowHaki(R)
 end
 function GetRainBowHaki()
 	if game.ReplicatedStorage.Remotes.CommF_:InvokeServer("HornedMan") == 1 then
-		A.CreateNoti({ Title = "W", Desc = "Done Get Rainbow Haki", ShowTime = 5 })
+		A.CreateNoti({ Title = "win", Desc = "Done Get Rainbow Haki", ShowTime = 5 })
 		wait(5)
 		return
 	end
@@ -18468,7 +18995,7 @@ function GetRainBowHaki()
 				UsedualFlock()
 			until not IsMobAlive(g) or not Settings["Auto Get Rainbow Haki"]
 		else
-			A.CreateNoti({ Title = "W", Desc = "Waiting Boss Spawn", ShowTime = 5 })
+			A.CreateNoti({ Title = "win", Desc = "Waiting Boss Spawn", ShowTime = 5 })
 			wait(5)
 		end
 	end
@@ -18538,7 +19065,7 @@ function GuitarPuzzleProgress()
 			CommF:InvokeServer("gravestoneEvent", 2, true)
 			task.wait(1)
 		else
-			A.CreateNoti({ Title = "W", Desc = "Hop Full Moon", ShowTime = 5 })
+			A.CreateNoti({ Title = "win", Desc = "Hop Full Moon", ShowTime = 5 })
 			SpecialHop("FullMoon")
 		end
 	else
@@ -18654,12 +19181,12 @@ function AutoSoulGuitar()
 		game:GetService("ReplicatedStorage").Remotes.CommF_:InvokeServer("soulGuitarBuy", true)
 		== "[You already own this item.]"
 	then
-		A.CreateNoti({ Title = "W", Desc = "[You already own this item.]", ShowTime = 5 })
+		A.CreateNoti({ Title = "win", Desc = "[You already own this item.]", ShowTime = 5 })
 		task.wait(5)
 		return
 	end
 	if t.Data.Fragments.Value < 5000 then
-		A.CreateNoti({ Title = "W", Desc = "Frag >= 5k", ShowTime = 5 })
+		A.CreateNoti({ Title = "win", Desc = "Frag >= 5k", ShowTime = 5 })
 		wait(5)
 		return
 	end
@@ -18891,7 +19418,7 @@ function QuestGood4()
 				(Settings["Select Method Hop CDK1"] or {})["Hop Raid Castle [ Delay 20s Hop Because check Raids Castle ]"]
 			then
 				A.CreateNoti({
-					Title = "W",
+					Title = "win",
 					Desc = "Waiting 20s for check raid castle if dont have will Server",
 					ShowTime = 5,
 				})
@@ -18903,7 +19430,7 @@ function QuestGood4()
 					SpecialHop("Raid Castle")
 				end
 			else
-				A.CreateNoti({ Title = "W", Desc = "Waint Raid Castle", ShowTime = 5 })
+				A.CreateNoti({ Title = "win", Desc = "Waint Raid Castle", ShowTime = 5 })
 			end
 			wait(5)
 		end
@@ -19007,10 +19534,10 @@ function Questgood5()
 		TweenManager.CancelCurrent()
 	else
 		if Settings["Select Method Hop CDK1"] and Settings["Select Method Hop CDK1"]["Find Cake Queen"] then
-			A.CreateNoti({ Title = "W", Desc = 'Hop Server Find Cake Queen"', ShowTime = 5 })
+			A.CreateNoti({ Title = "win", Desc = 'Hop Server Find Cake Queen"', ShowTime = 5 })
 			HopServer()
 		else
-			A.CreateNoti({ Title = "W", Desc = 'Wating Cake Queen"', ShowTime = 5 })
+			A.CreateNoti({ Title = "win", Desc = 'Wating Cake Queen"', ShowTime = 5 })
 		end
 		wait(5)
 	end
@@ -19226,13 +19753,13 @@ function CheckMasterSword(g, R)
 end
 function GetCDK()
 	if not CheckItemInventory("Tushita") or not CheckItemInventory("Yama") then
-		A.CreateNoti({ Title = "W", Desc = "Get Tushita and Yama", ShowTime = 5 })
+		A.CreateNoti({ Title = "win", Desc = "Get Tushita and Yama", ShowTime = 5 })
 		wait(5)
 		return
 	end
 	if CheckItemInventory("Tushita") and (CheckItemInventory("Yama")) then
 		if not CheckMasterSword("Yama", 350) or not CheckMasterSword("Tushita", 350) then
-			A.CreateNoti({ Title = "W", Desc = "Mastery >= 350", ShowTime = 5 })
+			A.CreateNoti({ Title = "win", Desc = "Mastery >= 350", ShowTime = 5 })
 			wait(5)
 			return
 		end
@@ -19491,7 +20018,7 @@ function GetTushita()
 				end
 			end
 		else
-			A.CreateNoti({ Title = "W", Desc = "Rip Indra Dont Spawn", ShowTime = 5 })
+			A.CreateNoti({ Title = "win", Desc = "Rip Indra Dont Spawn", ShowTime = 5 })
 			wait(5)
 		end
 	end
@@ -19887,7 +20414,7 @@ GetItemsSection.CreateToggle(
 )
 function autoCraftSharkAnchor()
 	if CheckItemInventory("Shark Anchor") then
-		A.CreateNoti({ Title = "W", Desc = "Done Shark Anchor", ShowTime = 5 })
+		A.CreateNoti({ Title = "win", Desc = "Done Shark Anchor", ShowTime = 5 })
 		wait(5)
 		return
 	end
@@ -19941,7 +20468,7 @@ GetItemsSection.CreateToggle(
 )
 function AutoYorumini()
 	if CheckItemInventory("Dark Dagger") then
-		A.CreateNoti({ Title = "W", Desc = "u haved Yoru Mini", ShowTime = 5 })
+		A.CreateNoti({ Title = "win", Desc = "u haved Yoru Mini", ShowTime = 5 })
 		return
 	end
 	local g = CheckNameBoss("rip_indra True Form")
@@ -20336,7 +20863,7 @@ function AutoUpgradeWeapon(R)
 	if m then
 		R = NameMaterials[m]
 		if not R then
-			A.CreateNoti({ Title = "W", Desc = "Not Support Material" .. m .. "Sorry", ShowTime = 5 })
+			A.CreateNoti({ Title = "win", Desc = "Not Support Material" .. m .. "Sorry", ShowTime = 5 })
 			wait(5)
 			return
 		end
@@ -20653,7 +21180,7 @@ function AutoCraftinMagnetVol()
 			wait(2)
 		end
 	else
-		A.CreateNoti({ Title = "W", Desc = "Done Craft Volcanic Magnet", ShowTime = 5 })
+		A.CreateNoti({ Title = "win", Desc = "Done Craft Volcanic Magnet", ShowTime = 5 })
 		ToggleAutoCraftingVolcanicMagnet:SetStage(false)
 	end
 end
@@ -20748,7 +21275,7 @@ function AutoFindPrehistoric()
 			getgenv().TweenBoat:Pause()
 			getgenv().TweenBoat:Cancel()
 		end
-		A.CreateNoti({ Title = "W", Desc = "Prehistoric Island Spawned", ShowTime = 5 })
+		A.CreateNoti({ Title = "win", Desc = "Prehistoric Island Spawned", ShowTime = 5 })
 		ToggleAutoFindPrehistoricIsland:SetStage(false)
 		wait(5)
 	end
@@ -22377,6 +22904,15 @@ SectionWebhook.CreateToggle(
 )
 SettingPage = Main.CreatePage({ Page_Name = "Setting", Page_Title = "Setting Tab" })
 a = SettingPage.CreateSection("Settings")
+a.CreateDropdown({
+	Title = "Language",
+	List = { "English", "Tiếng Việt" },
+	Default = (Settings["Language"] == "en") and "English" or "Tiếng Việt",
+}, function(b)
+	local code = (b == "English") and "en" or "vi"
+	A.SetLanguage(code)
+	SaveSettings("Language", code)
+end)
 a.CreateToggle({ Title = "White Screen", Desc = nil, Default = Settings["White Screen"] or false }, function(b)
 	if not b then
 		game:GetService("RunService"):Set3dRenderingEnabled(true)
@@ -22603,7 +23139,7 @@ spawn(function()
 end)
 a.CreateButton({ Title = "Copy Config" }, function()
 	setclipboard(b((HttpService:JSONDecode(readfile(FolderName .. "/" .. SaveFileName)))))
-	A.CreateNoti({ Title = "W", Desc = "Successfully Copy Config", ShowTime = 5 })
+	A.CreateNoti({ Title = "win", Desc = "Successfully Copy Config", ShowTime = 5 })
 end)
 a.CreateBind({ Title = "Toggle GUI", Key = Enum.KeyCode.LeftControl }, function()
 	if getgenv().UIToggled == nil then
@@ -22620,7 +23156,7 @@ a.CreateBind({ Title = "Toggle GUI", Key = Enum.KeyCode.LeftControl }, function(
 end)
 spawn(function()
 	pcall(function()
-		-- Re-runs THIS script after every teleport from a local copy (workspace file W/banana_menu.lua),
+		-- Re-runs THIS script after every teleport from a local copy (workspace file W/win.lua),
 		-- instead of the hub's remote loader. No key needed.
 		if not Settings["Auto Load Script"] then
 			repeat
@@ -22631,12 +23167,12 @@ spawn(function()
 		if not T then
 			return
 		end
-		-- Loader source (same text as loader.lua): fetch W_SOURCE from git, cache it in W/banana_menu.lua, run it;
+		-- Loader source (same text as loader.lua): fetch W_SOURCE from git, cache it in W/win.lua, run it;
 		-- falls back to the cached copy. W_SOURCE unset = cache only.
 		local LOADER = [==[
 repeat task.wait() until game:IsLoaded()
 local SOURCE = getgenv().W_SOURCE
-local CACHE = "W/banana_menu.lua"
+local CACHE = "W/win.lua"
 
 local function compile(src)
 	if type(src) ~= "string" or src == "" then
@@ -22659,10 +23195,10 @@ if type(SOURCE) == "string" and SOURCE ~= "" then
 				writefile(CACHE, body)
 			end)
 		else
-			warn("[W] downloaded file did not compile (wrong URL, 404, or private repo?), trying the cached copy")
+			warn("[win] downloaded file did not compile (wrong URL, 404, or private repo?), trying the cached copy")
 		end
 	else
-		warn("[W] download failed: " .. tostring(body) .. ", trying the cached copy")
+		warn("[win] download failed: " .. tostring(body) .. ", trying the cached copy")
 	end
 end
 if not fn then
@@ -22673,13 +23209,15 @@ if not fn then
 	end
 end
 if not fn then
-	warn("[W] nothing to run: set getgenv().W_SOURCE to your raw git URL, or put banana_menu.lua at " .. CACHE)
+	warn("[win] nothing to run: set getgenv().W_SOURCE to your raw git URL, or put win.lua at " .. CACHE)
 	return
 end
-print("[W] running script from " .. from)
+print("[win] running script from " .. from)
 return fn()
 ]==]
-		T("getgenv().W_SOURCE = " .. string.format("%q", type(getgenv().W_SOURCE) == "string" and getgenv().W_SOURCE or "") .. "\n" .. LOADER)
+		local DEFAULT_SOURCE = "https://raw.githubusercontent.com/hoaibao411/win/refs/heads/main/iloveVN"
+		local src = type(getgenv().W_SOURCE) == "string" and getgenv().W_SOURCE ~= "" and getgenv().W_SOURCE or DEFAULT_SOURCE
+		T("getgenv().W_SOURCE = " .. string.format("%q", src) .. "\n" .. LOADER)
 	end)
 end)
 loadstring(
@@ -22812,7 +23350,7 @@ if not getgenv().WMainLoop then
 						if b then
 							SpecialHop(b)
 						else
-							A.CreateNoti({ Title = "W", Desc = "Full Sword Legendary", ShowTime = 5 })
+							A.CreateNoti({ Title = "win", Desc = "Full Sword Legendary", ShowTime = 5 })
 						end
 					end
 				end
